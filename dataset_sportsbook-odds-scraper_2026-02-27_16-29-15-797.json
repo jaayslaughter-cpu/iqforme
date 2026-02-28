@@ -1,0 +1,884 @@
+[{
+  "homeTeam": {
+    "location": "Florida",
+    "nickName": "Panthers",
+    "mediumName": "Florida",
+    "shortName": "FLA",
+    "abbr": "FLA"
+  },
+  "awayTeam": {
+    "location": "Buffalo",
+    "nickName": "Sabres",
+    "mediumName": "Buffalo",
+    "shortName": "BUF",
+    "abbr": "BUF"
+  },
+  "scheduledTime": "2026-02-28T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-116",
+        "currentAwayOdds": "-104",
+        "openingHomeOdds": "-120",
+        "openingAwayOdds": "+100",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+206",
+        "currentAwayOdds": "-257",
+        "openingHomeOdds": "+208",
+        "openingAwayOdds": "-258",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "-101",
+        "currentUnderOdd": "-120",
+        "openingOverOdd": "+102",
+        "openingUnderOdd": "-122",
+        "currentTotal": "6.5",
+        "openingTotal": "6.5",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Washington",
+    "nickName": "Capitals",
+    "mediumName": "Washington",
+    "shortName": "WAS",
+    "abbr": "WAS"
+  },
+  "awayTeam": {
+    "location": "Vegas",
+    "nickName": "Golden Knights",
+    "mediumName": "Vegas",
+    "shortName": "VGK",
+    "abbr": "LV"
+  },
+  "scheduledTime": "2026-02-28T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-116",
+        "currentAwayOdds": "-104",
+        "openingHomeOdds": "-110",
+        "openingAwayOdds": "-110",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+213",
+        "currentAwayOdds": "-265",
+        "openingHomeOdds": "+205",
+        "openingAwayOdds": "-260",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "-122",
+        "currentUnderOdd": "+101",
+        "openingOverOdd": "-134",
+        "openingUnderOdd": "+110",
+        "currentTotal": "5.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Utah",
+    "nickName": "Mammoth",
+    "mediumName": "Utah",
+    "shortName": "UTA",
+    "abbr": "UTA"
+  },
+  "awayTeam": {
+    "location": "Minnesota",
+    "nickName": "Wild",
+    "mediumName": "Minnesota",
+    "shortName": "MIN",
+    "abbr": "MIN"
+  },
+  "scheduledTime": "2026-02-28T02:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-138",
+        "currentAwayOdds": "+115",
+        "openingHomeOdds": "-140",
+        "openingAwayOdds": "+116",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+178",
+        "currentAwayOdds": "-218",
+        "openingHomeOdds": "+164",
+        "openingAwayOdds": "-205",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "-104",
+        "currentUnderOdd": "-117",
+        "openingOverOdd": "-134",
+        "openingUnderOdd": "+112",
+        "currentTotal": "6.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Anaheim",
+    "nickName": "Ducks",
+    "mediumName": "Anaheim",
+    "shortName": "ANA",
+    "abbr": "ANA"
+  },
+  "awayTeam": {
+    "location": "Winnipeg",
+    "nickName": "Jets",
+    "mediumName": "Winnipeg",
+    "shortName": "WPG",
+    "abbr": "WPG"
+  },
+  "scheduledTime": "2026-02-28T03:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-129",
+        "currentAwayOdds": "+108",
+        "openingHomeOdds": "-122",
+        "openingAwayOdds": "+102",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+189",
+        "currentAwayOdds": "-234",
+        "openingHomeOdds": "+180",
+        "openingAwayOdds": "-225",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "+109",
+        "currentUnderOdd": "-130",
+        "openingOverOdd": "+106",
+        "openingUnderOdd": "-130",
+        "currentTotal": "6.5",
+        "openingTotal": "6.5",
+        "isBestOverLine": false,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "New York",
+    "nickName": "Rangers",
+    "mediumName": "N.Y. Rangers",
+    "shortName": "NYR",
+    "abbr": "NYR"
+  },
+  "awayTeam": {
+    "location": "Pittsburgh",
+    "nickName": "Penguins",
+    "mediumName": "Pittsburgh",
+    "shortName": "PIT",
+    "abbr": "PIT"
+  },
+  "scheduledTime": "2026-02-28T17:30:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "",
+        "currentAwayHandicap": "",
+        "openingHomeHandicap": "",
+        "openingAwayHandicap": "",
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "",
+        "currentUnderOdd": "",
+        "openingOverOdd": "",
+        "openingUnderOdd": "",
+        "currentTotal": "",
+        "openingTotal": "",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Philadelphia",
+    "nickName": "Flyers",
+    "mediumName": "Philadelphia",
+    "shortName": "PHI",
+    "abbr": "PHI"
+  },
+  "awayTeam": {
+    "location": "Boston",
+    "nickName": "Bruins",
+    "mediumName": "Boston",
+    "shortName": "BOS",
+    "abbr": "BOS"
+  },
+  "scheduledTime": "2026-02-28T20:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-126",
+        "currentAwayOdds": "+105",
+        "openingHomeOdds": "-126",
+        "openingAwayOdds": "+105",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+198",
+        "currentAwayOdds": "-250",
+        "openingHomeOdds": "+198",
+        "openingAwayOdds": "-250",
+        "isBestHomeLine": true,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "+114",
+        "currentUnderOdd": "-140",
+        "openingOverOdd": "+114",
+        "openingUnderOdd": "-140",
+        "currentTotal": "6.5",
+        "openingTotal": "6.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "San Jose",
+    "nickName": "Sharks",
+    "mediumName": "San Jose",
+    "shortName": "SJ",
+    "abbr": "SJ"
+  },
+  "awayTeam": {
+    "location": "Edmonton",
+    "nickName": "Oilers",
+    "mediumName": "Edmonton",
+    "shortName": "EDM",
+    "abbr": "EDM"
+  },
+  "scheduledTime": "2026-02-28T21:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "",
+        "currentAwayHandicap": "",
+        "openingHomeHandicap": "",
+        "openingAwayHandicap": "",
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "",
+        "currentUnderOdd": "",
+        "openingOverOdd": "",
+        "openingUnderOdd": "",
+        "currentTotal": "",
+        "openingTotal": "",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "St. Louis",
+    "nickName": "Blues",
+    "mediumName": "St. Louis",
+    "shortName": "STL",
+    "abbr": "STL"
+  },
+  "awayTeam": {
+    "location": "New Jersey",
+    "nickName": "Devils",
+    "mediumName": "New Jersey",
+    "shortName": "NJ",
+    "abbr": "NJ"
+  },
+  "scheduledTime": "2026-02-28T22:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-104",
+        "currentAwayOdds": "-115",
+        "openingHomeOdds": "-104",
+        "openingAwayOdds": "-115",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "+1.5",
+        "currentAwayHandicap": "-1.5",
+        "openingHomeHandicap": "+1.5",
+        "openingAwayHandicap": "-1.5",
+        "currentHomeOdds": "+198",
+        "currentAwayOdds": "-250",
+        "openingHomeOdds": "+198",
+        "openingAwayOdds": "-250",
+        "isBestHomeLine": true,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "-112",
+        "currentUnderOdd": "-108",
+        "openingOverOdd": "-112",
+        "openingUnderOdd": "-108",
+        "currentTotal": "5.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Columbus",
+    "nickName": "Blue Jackets",
+    "mediumName": "Columbus",
+    "shortName": "CLB",
+    "abbr": "CLB"
+  },
+  "awayTeam": {
+    "location": "New York",
+    "nickName": "Islanders",
+    "mediumName": "N.Y. Islanders",
+    "shortName": "NYI",
+    "abbr": "NYI"
+  },
+  "scheduledTime": "2026-02-28T23:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "",
+        "currentAwayHandicap": "",
+        "openingHomeHandicap": "",
+        "openingAwayHandicap": "",
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "",
+        "currentUnderOdd": "",
+        "openingOverOdd": "",
+        "openingUnderOdd": "",
+        "currentTotal": "",
+        "openingTotal": "",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Colorado",
+    "nickName": "Avalanche",
+    "mediumName": "Colorado",
+    "shortName": "COL",
+    "abbr": "COL"
+  },
+  "awayTeam": {
+    "location": "Chicago",
+    "nickName": "Blackhawks",
+    "mediumName": "Chicago",
+    "shortName": "CHI",
+    "abbr": "CHI"
+  },
+  "scheduledTime": "2026-02-28T23:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "",
+        "currentAwayHandicap": "",
+        "openingHomeHandicap": "",
+        "openingAwayHandicap": "",
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "",
+        "currentUnderOdd": "",
+        "openingOverOdd": "",
+        "openingUnderOdd": "",
+        "currentTotal": "",
+        "openingTotal": "",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Tampa Bay",
+    "nickName": "Lightning",
+    "mediumName": "Tampa Bay",
+    "shortName": "TB",
+    "abbr": "TB"
+  },
+  "awayTeam": {
+    "location": "Buffalo",
+    "nickName": "Sabres",
+    "mediumName": "Buffalo",
+    "shortName": "BUF",
+    "abbr": "BUF"
+  },
+  "scheduledTime": "2026-03-01T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "",
+        "currentAwayHandicap": "",
+        "openingHomeHandicap": "",
+        "openingAwayHandicap": "",
+        "currentHomeOdds": "",
+        "currentAwayOdds": "",
+        "openingHomeOdds": "",
+        "openingAwayOdds": "",
+        "isBestHomeLine": false,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "",
+        "currentUnderOdd": "",
+        "openingOverOdd": "",
+        "openingUnderOdd": "",
+        "currentTotal": "",
+        "openingTotal": "",
+        "isBestOverLine": false,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Montreal",
+    "nickName": "Canadiens",
+    "mediumName": "Montreal",
+    "shortName": "MON",
+    "abbr": "MON"
+  },
+  "awayTeam": {
+    "location": "Washington",
+    "nickName": "Capitals",
+    "mediumName": "Washington",
+    "shortName": "WAS",
+    "abbr": "WAS"
+  },
+  "scheduledTime": "2026-03-01T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-160",
+        "currentAwayOdds": "+132",
+        "openingHomeOdds": "-160",
+        "openingAwayOdds": "+132",
+        "isBestAwayLine": true,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+235",
+        "currentAwayOdds": "-300",
+        "openingHomeOdds": "+235",
+        "openingAwayOdds": "-300",
+        "isBestHomeLine": true,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "+102",
+        "currentUnderOdd": "-124",
+        "openingOverOdd": "+102",
+        "openingUnderOdd": "-124",
+        "currentTotal": "6.5",
+        "openingTotal": "6.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Carolina",
+    "nickName": "Hurricanes",
+    "mediumName": "Carolina",
+    "shortName": "CAR",
+    "abbr": "CAR"
+  },
+  "awayTeam": {
+    "location": "Detroit",
+    "nickName": "Red Wings",
+    "mediumName": "Detroit",
+    "shortName": "DET",
+    "abbr": "DET"
+  },
+  "scheduledTime": "2026-03-01T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-196",
+        "currentAwayOdds": "+162",
+        "openingHomeOdds": "-196",
+        "openingAwayOdds": "+162",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+235",
+        "currentAwayOdds": "-300",
+        "openingHomeOdds": "+235",
+        "openingAwayOdds": "-300",
+        "isBestHomeLine": true,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "+110",
+        "currentUnderOdd": "-134",
+        "openingOverOdd": "+110",
+        "openingUnderOdd": "-134",
+        "currentTotal": "6.5",
+        "openingTotal": "6.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Los Angeles",
+    "nickName": "Kings",
+    "mediumName": "Los Angeles",
+    "shortName": "LA",
+    "abbr": "LA"
+  },
+  "awayTeam": {
+    "location": "Calgary",
+    "nickName": "Flames",
+    "mediumName": "Calgary",
+    "shortName": "CGY",
+    "abbr": "CGY"
+  },
+  "scheduledTime": "2026-03-01T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-178",
+        "currentAwayOdds": "+146",
+        "openingHomeOdds": "-178",
+        "openingAwayOdds": "+146",
+        "isBestAwayLine": true,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+225",
+        "currentAwayOdds": "-290",
+        "openingHomeOdds": "+225",
+        "openingAwayOdds": "-290",
+        "isBestHomeLine": true,
+        "isBestAwayLine": true
+      },
+      "overUnder": {
+        "currentOverOdd": "-110",
+        "currentUnderOdd": "-110",
+        "openingOverOdd": "-110",
+        "openingUnderOdd": "-110",
+        "currentTotal": "5.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Toronto",
+    "nickName": "Maple Leafs",
+    "mediumName": "Toronto",
+    "shortName": "TOR",
+    "abbr": "TOR"
+  },
+  "awayTeam": {
+    "location": "Ottawa",
+    "nickName": "Senators",
+    "mediumName": "Ottawa",
+    "shortName": "OTT",
+    "abbr": "OTT"
+  },
+  "scheduledTime": "2026-03-01T00:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-105",
+        "currentAwayOdds": "-114",
+        "openingHomeOdds": "-105",
+        "openingAwayOdds": "-114",
+        "isBestAwayLine": false,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "+1.5",
+        "currentAwayHandicap": "-1.5",
+        "openingHomeHandicap": "+1.5",
+        "openingAwayHandicap": "-1.5",
+        "currentHomeOdds": "+190",
+        "currentAwayOdds": "-245",
+        "openingHomeOdds": "+190",
+        "openingAwayOdds": "-245",
+        "isBestHomeLine": true,
+        "isBestAwayLine": false
+      },
+      "overUnder": {
+        "currentOverOdd": "-138",
+        "currentUnderOdd": "+112",
+        "openingOverOdd": "-138",
+        "openingUnderOdd": "+112",
+        "currentTotal": "5.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": false
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Dallas",
+    "nickName": "Stars",
+    "mediumName": "Dallas",
+    "shortName": "DAL",
+    "abbr": "DAL"
+  },
+  "awayTeam": {
+    "location": "Nashville",
+    "nickName": "Predators",
+    "mediumName": "Nashville",
+    "shortName": "NSH",
+    "abbr": "NSH"
+  },
+  "scheduledTime": "2026-03-01T01:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-176",
+        "currentAwayOdds": "+146",
+        "openingHomeOdds": "-176",
+        "openingAwayOdds": "+146",
+        "isBestAwayLine": true,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+225",
+        "currentAwayOdds": "-290",
+        "openingHomeOdds": "+225",
+        "openingAwayOdds": "-290",
+        "isBestHomeLine": true,
+        "isBestAwayLine": true
+      },
+      "overUnder": {
+        "currentOverOdd": "-140",
+        "currentUnderOdd": "+114",
+        "openingOverOdd": "-140",
+        "openingUnderOdd": "+114",
+        "currentTotal": "5.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+},
+{
+  "homeTeam": {
+    "location": "Seattle",
+    "nickName": "Kraken",
+    "mediumName": "Seattle",
+    "shortName": "SEA",
+    "abbr": "SEA"
+  },
+  "awayTeam": {
+    "location": "Vancouver",
+    "nickName": "Canucks",
+    "mediumName": "Vancouver",
+    "shortName": "VAN",
+    "abbr": "VAN"
+  },
+  "scheduledTime": "2026-03-01T03:00:00Z",
+  "odds": [
+    {
+      "sportsbook": "consensus",
+      "moneyLine": {
+        "currentHomeOdds": "-166",
+        "currentAwayOdds": "+138",
+        "openingHomeOdds": "-166",
+        "openingAwayOdds": "+138",
+        "isBestAwayLine": true,
+        "isBestHomeLine": false
+      },
+      "pointSpread": {
+        "currentHomeHandicap": "-1.5",
+        "currentAwayHandicap": "+1.5",
+        "openingHomeHandicap": "-1.5",
+        "openingAwayHandicap": "+1.5",
+        "currentHomeOdds": "+225",
+        "currentAwayOdds": "-290",
+        "openingHomeOdds": "+225",
+        "openingAwayOdds": "-290",
+        "isBestHomeLine": true,
+        "isBestAwayLine": true
+      },
+      "overUnder": {
+        "currentOverOdd": "-124",
+        "currentUnderOdd": "+102",
+        "openingOverOdd": "-124",
+        "openingUnderOdd": "+102",
+        "currentTotal": "5.5",
+        "openingTotal": "5.5",
+        "isBestOverLine": true,
+        "isBestUnderLine": true
+      }
+    }
+  ]
+}]

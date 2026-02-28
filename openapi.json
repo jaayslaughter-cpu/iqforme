@@ -1,0 +1,3443 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/bookmakers": {
+      "get": {
+        "description": "> Refresh interval: Once a day\n\nRetrieve a list of supported bookmakers. \n\nThere are two important parameters that are used to navigate through the pagination. The `limit` parameter defines what the number of returned bookmakers will be. If the number of actual bookmakers is above the `limit` value you can make subsequent requests by increasing the `offset` value. \n\nThe bookmakers `name` or `id` can be used to filter data from the `odds` endpoint. ",
+        "operationId": "NbaBookmakersController_getBookmakers",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "example": "Stake.com",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "maximum": 100,
+              "default": 20,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaBookmakersPaginatedResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all bookmakers",
+        "tags": [
+          "NBA, NCAAB.Bookmakers"
+        ]
+      }
+    },
+    "/bookmakers/{id}": {
+      "get": {
+        "description": "\nRetrieve bookmaker information by specifying the bookmaker id path parameter.\n\n> Note: Used to check whether a bookmaker still exists or had its information updated.\n",
+        "operationId": "NbaBookmakersController_getBookmakerById",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested bookmaker id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaBookmakerResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get bookmaker by id",
+        "tags": [
+          "NBA, NCAAB.Bookmakers"
+        ]
+      }
+    },
+    "/head-2-head": {
+      "get": {
+        "description": "Retrieve a list of the **last ten** head 2 head games between two teams. Compare the two teams to find out who is stronger based on their past match results. \n\nSpecify `teamIdOne` and `teamIdTwo` query parameters to retrieve the data. The order of team ids does not matter.\n\nBelow is an example of what you can achieve with the data:\n\n![H2H example](https://highlightly.net/assets/img/documentation/nba/h2h.png)",
+        "operationId": "Head2HeadController_getHead2HeadData",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamIdOne",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "name": "teamIdTwo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "example": 23,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaMatchResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get head 2 head games",
+        "tags": [
+          "NBA, NCAAB.Head 2 Head"
+        ]
+      }
+    },
+    "/highlights": {
+      "get": {
+        "description": "> Refresh interval: Once a minute\n\n> Note: Certain highlights might be uploaded whilst the game is playing. Full game recaps tend to be uploaded anywhere from 1 to 48 hours after a match is finished.\n\n  Highlights represent the core of our API. They include various different kinds of clips ranging from real time live events such as insane plays, last minute scores to full game recaps, pre/post match interviews. \n\nCurrently we aggregate videos from many different sources. Depending on the source and verification process we divide the clips into two categories:\n\n| Type        | Description |\n| ----------- | ----------- |\n| VERIFIED    | Videos come from reputable sources that have been thoroughly inspected. In most cases the clips are from official authors who own the copyrights to the video itself. The hosting platform can impose geo restrictions or prevent direct embedding (`highlights/geo-restrictions/{highlightId}` route can be used to check for potential restrictions). Verified highlights are uploaded anywhere from 1 to 48 hours of the match being finished. |\n| UNVERIFIED  | Highlights vary and might not have gone through the verification process or are considered user uploaded. Videos include a wide spectrum of topics such as last minute scores, memorable plays, game recaps, etc. Unverified highlights are considered more real time and might be uploaded even when the match is still being played. The lifetime of these clips vary and is dependant on the hosting platform.       |\n\nEach highlight has a `title` which describes what the video is about. Certain entries will have a `description` as well which is used to further describe the associated clip. The `source` field defines where the clip was aggregated from (e.g. would be *youtube*, *twitter*, *reddit*, *espn*, etc.). For certain sources you will see additional information being present in the `channel` field. By utilising this information you can further narrow down which videos you want to showcase. Highlights might also have an `embedUrl` property which is used to directly embed the videos into your website or mobile application.\n\nBelow is an example of what you can aim to achieve with our highlights data:\n\n![Highlights example](https://highlightly.net/assets/img/documentation/nba/highlights.png)\n\n\n## Retrieve highlights\n\nRetrieve a list of highlights based on the requested query parameters.\n\nAt least one primary query parameter needs to be specified before you can retrieve the data (`timezone`, `limit`, `offset` are considered secondary).\n\nYou can specify the `timezone` field in combination with the `date` query parameter to get highlights relevant to your location.\n\nThere are two other important parameters. The `limit` parameter defines what the number of returned highlights will be. If the number of actual highlights is above the `limit` value you can make subsequent requests by increasing the `offset` value. \n\n> Note: The Basic/Free plan might have certain restrictions in place. More information can be found [here](https://rapidapi.com/highlightly-api-highlightly-api-default/api/nba-ncaab-api).\n",
+        "operationId": "HighlightsController_getHighlights",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "leagueName",
+            "in": "query",
+            "schema": {
+              "example": "NCAA",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Date that follows the YYYY-MM-DD format.",
+            "required": false,
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "example": "2024-04-07",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Valid timezone identifier.",
+            "required": false,
+            "name": "timezone",
+            "in": "query",
+            "schema": {
+              "default": "Etc/UTC",
+              "example": "Europe/London",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "example": 2024,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "matchId",
+            "in": "query",
+            "schema": {
+              "example": 9853,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamId",
+            "in": "query",
+            "schema": {
+              "example": 11392,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamId",
+            "in": "query",
+            "schema": {
+              "example": 11190,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamName",
+            "in": "query",
+            "schema": {
+              "example": "Huskies",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamName",
+            "in": "query",
+            "schema": {
+              "example": "Crimson Tide",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamAbbreviation",
+            "in": "query",
+            "schema": {
+              "example": "CONN",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamAbbreviation",
+            "in": "query",
+            "schema": {
+              "example": "ALA",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamDisplayName",
+            "in": "query",
+            "schema": {
+              "example": "UConn Huskies",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamDisplayName",
+            "in": "query",
+            "schema": {
+              "example": "Alabama Crimson Tide",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "maximum": 40,
+              "default": 40,
+              "example": 40,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaHighlightPaginatedResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all highlights",
+        "tags": [
+          "NBA, NCAAB.Highlights"
+        ]
+      }
+    },
+    "/highlights/geo-restrictions/{id}": {
+      "get": {
+        "description": "> Refresh interval: Once an hour\n\n> Note: Endpoint is not available in the Basic/Free plan.\n\nGeo restrictions are a plague that have been around for quite a while. They restrict access to online content based on the viewers geographical location. Trying to show restricted highlights to your users can greatly hinder the viewing experience.\n\nEach highlight has a `state` property which defines how the geo restrictions are applied.\n\n| State       | Description   |\n| ----------- | -----------   |\n| No restricitons applied                 | Highlight has no restrictions applied and is available globally.            |   \n| Allowed countries restriction           | Highlight is only available to users whose country code is found in the `allowedCountries` list.             |\n| Blocked countries restriction           | Highlight is blocked to all users whose country code is found in the `blockedCountries` list.               |\n| Unknown restrictions                    | There is no guaranteed way to define all allowed or blocked countries.            |\n\nAs presented before, certain highlights have an `embedUrl` field which can be used to directly embed the video into your website or application. The `embeddable` field specifies whether this is allowed or not. \n",
+        "operationId": "HighlightsController_getGeoRestrictions",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested higlight id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestrictionResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get geo restrictions for highlight",
+        "tags": [
+          "NBA, NCAAB.Highlights"
+        ]
+      }
+    },
+    "/highlights/{id}": {
+      "get": {
+        "description": "\nRetrieve highlight information by specifying the highlight id path parameter.\n\n> Note: Used to check whether a highlight still exists or had its information updated.\n",
+        "operationId": "HighlightsController_getHighlightById",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested highlight id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaHighlightResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get highlight by id",
+        "tags": [
+          "NBA, NCAAB.Highlights"
+        ]
+      }
+    },
+    "/last-five-games": {
+      "get": {
+        "description": "> Refresh interval: Immediately once a game is considered finished\n\nRetrieve a list of the **last five finished** games for a specific team. If a game was not finished (e.g. was cancelled or postponed) it will *not* be returned.\n\nSpecify `teamId` query parameter to retrieve the data. Endpoint is used to create a form section between two teams that are playing a match. Below is an example of what can be achieved:\n\n![Last five games example](https://highlightly.net/assets/img/documentation/l5g-nba.png)",
+        "operationId": "LastFiveGamesController_getLastFiveGames",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "example": 3,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaMatchResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get last five finished games for a specific team id",
+        "tags": [
+          "NBA, NCAAB.Last Five Games"
+        ]
+      }
+    },
+    "/matches": {
+      "get": {
+        "description": "> Refresh interval: Once a minute\n\n> Route returns only general match information. For additional match details check the `matches/{matchId}` route. \n\nRetrieve a list of matches based on the requested query parameters. \n\nAt least one primary query parameter needs to be specified before you can retrieve the data (`timezone`, `limit`, `offset` are considered secondary).\n\nYou can specify the `timezone` field in combination with the `date` query parameter to get matches relevant to your location.\n\nThere are two other important parameters. The `limit` parameter defines what the number of returned matches will be. If the number of actual matches is above the `limit` value you can make subsequent requests by increasing the `offset` value. \n\nMatches have different possible states they can be in:\n\n| State        | Description |\n| -----------  | ----------- |\n| Postponed  | Match has been postponed due to certain circumstances that are preventing the game from being played. Event start time will be changed to a moment in the future.           |\n| Suspended  |  Match has already been in play but was suspended. In the future the game will resume from the exact point where it was halted.         |\n| Cancelled  |  Game will not be played.         |\n| Abandoned  | Considered \"abandoned\" when it is prematurely ended by the officials and can not be resumed or completed. In the future the game **might be** resumed from the exact point where it was halted.            |\n| Finished  | Match has been concluded.          |\n| Scheduled    |  Match has not been started yet.         |\n| End period  |  Break time between periods.         |\n| Half time  | Half time pause between second and third quarter.          |\n| In progress  | Game is currently in progress.         |\n| Unknown  | Unknown match coverage or state.          |\n\nBelow is an example of what you can aim to achieve with the matches endpoint:\n\n![Nba matches example](https://highlightly.net/assets/img/documentation/nba/matches.png)",
+        "operationId": "MatchController_getMatches",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "league",
+            "in": "query",
+            "schema": {
+              "example": "NBA",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Date that follows the YYYY-MM-DD format.",
+            "required": false,
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "example": "2024-05-20",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Valid timezone identifier.",
+            "required": false,
+            "name": "timezone",
+            "in": "query",
+            "schema": {
+              "default": "Etc/UTC",
+              "example": "Europe/London",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "season",
+            "in": "query",
+            "schema": {
+              "example": 2024,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamId",
+            "in": "query",
+            "schema": {
+              "example": 3,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamId",
+            "in": "query",
+            "schema": {
+              "example": 41,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamName",
+            "in": "query",
+            "schema": {
+              "example": "Nuggets",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamName",
+            "in": "query",
+            "schema": {
+              "example": "Timberwolves",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamAbbreviation",
+            "in": "query",
+            "schema": {
+              "example": "DEN",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamAbbreviation",
+            "in": "query",
+            "schema": {
+              "example": "MIN",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "homeTeamDisplayName",
+            "in": "query",
+            "schema": {
+              "example": "Denver Nuggets",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "awayTeamDisplayName",
+            "in": "query",
+            "schema": {
+              "example": "Minnesota Timberwolves",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "maximum": 100,
+              "default": 100,
+              "example": 100,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaMatchPaginatedResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all matches",
+        "tags": [
+          "NBA, NCAAB.Matches"
+        ]
+      }
+    },
+    "/matches/{id}": {
+      "get": {
+        "description": "\nRetrieve detailed match information by specifying the match id path parameter.\n\nFetched data will have additional information about the `venue`, weather `forecast`, `matchStatistics` for each team, `injuries` and `events`.\n\n> Note: Used to retrieve additional match information.\n",
+        "operationId": "MatchController_getMatchById",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested match id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaDetailedMatchResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get match by id",
+        "tags": [
+          "NBA, NCAAB.Matches"
+        ]
+      }
+    },
+    "/odds": {
+      "get": {
+        "description": "\n> Prematch odds refresh interval: Multiple times a day\n \n> Live odds refresh interval: Once every 10 minutes\n\n> Note: Endpoint is not available in the Basic/Free plan.\n\nRetrieve a list of match odds based on the requested query parameters. With `oddsType` query parameter you can specify whether you want **prematch** or **live** odds. If you do not set a specific value **prematch** odds will be returned.\n\nAt least one primary query parameter needs to be specified before you can retrieve the data (`timezone`, `limit`, `offset`, `oddsType` are considered secondary).\n\nThe most popular way of getting match odds is by specifying the `matchId` query parameter. You can also utilise the `date` parameter alongside the `timezone` to fetch all match odds for a given day. By specifying league or bookmaker related fields you can further narrow down your search.\n\nAs it stands, we currently offer the support for the following markets:\n\n| Market | Description |\n| ----------- | ----------- |\n| Full Time Result | The possible outcomes for the mentioned market are `Home`, `Away` or `Draw`. |\n| Moneyline | When a match does not have a three-way moneyline it will have a two-way one instead. The possible outcomes for the mentioned market are either `Home` or `Away`. There is no possible way for the game to end in a `Draw`. |\n| Totals | This is considered a complex market. It is split into multiple possible variants such as *\"Totals 25\"*, *\"Totals 25.5\"* and so on. The possible outcome of a variant is either `Over` or `Under`.|\n| Odd or Even| The Odd or Even market defines whether the score of both teams will be either `Odd` or `Even`. |\n| Spread | This is considered a complex market. It is split into multiple possible variants such as *\"Spread -28.5/+28.5\"*, *\"Spread -21.25/+21.25 \"* and so on. The possible outcome of a variant is either `Home` or `Away`. |\n\nThere are two other important query parameters. The `limit` parameter defines what the number of returned match odds will be. If the number of actual match odds is above the `limit` value you can make subsequent requests by increasing the `offset` value.\n\n> Match odds are available up to 28 days after the game finishes and up to 7 days before the game starts.\n\nBelow is an example of what can be achieved with bookmaker odds on a match basis:\n\n![Odds example](https://highlightly.net/assets/img/documentation/odds-ha.png)",
+        "operationId": "OddsController_getOddsV2",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Defines whether live or prematch odds will be returned.",
+            "required": false,
+            "name": "oddsType",
+            "in": "query",
+            "schema": {
+              "example": "prematch",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "leagueName",
+            "in": "query",
+            "schema": {
+              "example": "NBA",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Valid timezone identifier.",
+            "required": false,
+            "name": "timezone",
+            "in": "query",
+            "schema": {
+              "default": "Etc/UTC",
+              "example": "Europe/London",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "bookmakerId",
+            "in": "query",
+            "schema": {
+              "example": 284,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "maximum": 5,
+              "default": 5,
+              "example": 5,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "matchId",
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "bookmakerName",
+            "in": "query",
+            "schema": {
+              "example": "Pinnacle",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Date that follows the YYYY-MM-DD format.",
+            "required": false,
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaOddsPaginatedResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all odds",
+        "tags": [
+          "NBA, NCAAB.Odds"
+        ]
+      }
+    },
+    "/standings": {
+      "get": {
+        "description": "> Refresh interval: Up to an hour after a match for the associated league and season is finished\n  \n  Retrieve standings data for a specific league, conference or division.\n  \n  There are numerous ways on how to fetch the data. You can utilise either `abbreviation` or `leagueName`:\n\n  | League Name  | Abbreviation |\n  | ----------- | ----------- |\n| Eastern Conference | EAST |\n| Western Conference | WEST |\n| ASUN Conference | A-SUN |\n| America East Conference | AEAST |\n| American Athletic Conference | AAC |\n| Atlantic 10 Conference | ATL10 |\n| Atlantic Coast Conference | ACC |\n| Big 12 Conference | BIG12 |\n| Big East Conference | BIGE |\n| Big Sky Conference | BSKY |\n| Big South Conference | BSOU |\n| Big Ten Conference | BIG10 |\n| Big West Conference | BIGW |\n| Coastal Athletic Association | COL |\n| Conference USA | USA |\n| Horizon League | HOR |\n| Ivy League | IVY |\n| Metro Atlantic Athletic Conference | MAAC |\n| Mid-American Conference | MIDAM |\n| Mid-Eastern Athletic Conference | MEAC |\n| Missouri Valley Conference | MVC |\n| Mountain West Conference | MWEST |\n| Northeast Conference | NEAST |\n| Patriot League | PAT |\n| Division I Independents | IND |\n| Western Conference | WEST |\n| Eastern Conference | EAST |\n| Ohio Valley Conference | OVC |\n| Pac-12 Conference | PAC12 |\n| Southeastern Conference | SEC |\n| Southern Conference | SOUTH |\n| Southland Conference | LAND |\n| Southwestern Athletic Conference | SWAC |\n| Summit League | SUMM |\n| Sun Belt Conference | BELT |\n| West Coast Conference | WCC |\n| Western Athletic Conference | WAC |\n\nAdditionally you can specify the `year` parameter to narrow down the the standings for that season.\n\nThere are two other important parameters that are used to navigate through the pagination. The `limit` parameter defines what the number of returned standings will be. If the number of actual standings is above the `limit` value you can make subsequent requests by increasing the `offset` value. \n\nBelow is an example on how you could render league associated standings\n  \n![Standings example](https://highlightly.net/assets/img/documentation/nba/standings.png)",
+        "operationId": "NbaStandingsController_getStandings",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "leagueType",
+            "in": "query",
+            "schema": {
+              "example": "NCAA",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "maximum": 10,
+              "default": 10,
+              "example": 5,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "leagueName",
+            "in": "query",
+            "schema": {
+              "example": "America East Conference",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "abbreviation",
+            "in": "query",
+            "schema": {
+              "example": "AEAST",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "year",
+            "in": "query",
+            "schema": {
+              "example": 2024,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaPaginatedStandingsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get standings",
+        "tags": [
+          "NBA, NCAAB.Standings"
+        ]
+      }
+    },
+    "/teams": {
+      "get": {
+        "description": "Retrieve a list of teams that are supported by the API.\n\nBy utilising either `league`, `name`, `displayName` or `abbreviation` query parameters you can check whether a specific team exists or simply retrieve the associated data.\n\nThere are two other important query parameters. The `limit` parameter defines what the number of returned teams will be. If the number of actual teams is above the `limit` value you can make subsequent requests by increasing the `offset` value.\n",
+        "operationId": "TeamsController_getTeams",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "example": "Nuggets",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "displayName",
+            "in": "query",
+            "schema": {
+              "example": "Denver Nuggets",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "abbreviation",
+            "in": "query",
+            "schema": {
+              "example": "DEN",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "league",
+            "in": "query",
+            "schema": {
+              "example": "NBA",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaTeamResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all teams",
+        "tags": [
+          "NBA, NCAAB.Teams"
+        ]
+      }
+    },
+    "/teams/statistics/{id}": {
+      "get": {
+        "description": "\n> Refresh interval: Immediately once a match is finished.\n \nRetrieve team stats for each league and season by specifying the team's `id` path parameter. Requires `fromDate` query parameter to be specified in the YYYY-MM-DD format. Additionally, the `timezone` query parameter can be specified to futher narrow down the search results based on your location.\n",
+        "operationId": "TeamsController_getTeamStatistics",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested team id.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Date that follows the YYYY-MM-DD format.",
+            "name": "fromDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "example": "2023-08-06",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Valid timezone identifier.",
+            "required": false,
+            "name": "timezone",
+            "in": "query",
+            "schema": {
+              "default": "Etc/UTC",
+              "example": "Europe/London",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaTeamStatisticsResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get team statistics",
+        "tags": [
+          "NBA, NCAAB.Teams"
+        ]
+      }
+    },
+    "/teams/{id}": {
+      "get": {
+        "description": "Retrieve team information by specifying the team id path parameter.\n\n> Note: Used to check whether a team still exists or had its information updated.",
+        "operationId": "TeamsController_getTeamById",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested team id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaTeamResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get team by team id",
+        "tags": [
+          "NBA, NCAAB.Teams"
+        ]
+      }
+    },
+    "/lineups/{matchId}": {
+      "get": {
+        "description": "> Lineups should be queried up to a few hours before the game starts.\n\nRetrieve home and away team lineups for a specific match.\n\nBelow is an example of what you can aim to achieve with the lineup endpoint:\n\n![Nba lineups example](https://highlightly.net/assets/img/documentation/nba/lineups.png)\n",
+        "operationId": "NbaLineupsController_getLineups",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "matchId",
+            "required": true,
+            "in": "path",
+            "description": "Requested match id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaLineupsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get linups by match id",
+        "tags": [
+          "NBA, NCAAB.Lineups"
+        ]
+      }
+    },
+    "/players": {
+      "get": {
+        "description": "> Refresh interval: 15 minutes\n\n> Route returns only general player information. For additional player details check the `players/{playerId}` and `players/{playerId}/statistics` routes. \n\nRetrieve a list of players based on the requested query parameters. \n\nReturned results will be paginated. The `limit` parameter defines what the number of returned players will be. If the number of actual players is above the `limit` value you can make subsequent requests by increasing the `offset` value.",
+        "operationId": "NbaPlayersController_getPlayers",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "example": "Dwight Howard\t",
+              "type": "string"
+            }
+          },
+          {
+            "required": false,
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "maximum": 1000,
+              "default": 1000,
+              "example": 1000,
+              "type": "number"
+            }
+          },
+          {
+            "required": false,
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "example": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NbaNcaaPlayerPaginatedResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get all players",
+        "tags": [
+          "NBA, NCAAB.Players"
+        ]
+      }
+    },
+    "/players/{id}": {
+      "get": {
+        "description": "> Refresh interval: Once a day\n\nRetrieve detailed player summary for specified `playerId`.\n\nDetailed player summary consists of the following information:\n\n| Type         | Description | \n| ------------ | ----------- |\n| Profile      | Provides a structured summary of a player's personal and professional profile. It includes key details such as current team affiliation, physical attributes (height, weight), biographical data (name, birth date, birthplace, citizenship), and playing positions. The data reflects both the player's current career status and positional versatility, offering a higher level overview which is useful for scouting, analysis, or profile display. |\n",
+        "operationId": "NbaPlayersController_getPlayerSummaryById",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested player id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaNcaaDetailedPlayerSummaryResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get player summary by player id",
+        "tags": [
+          "NBA, NCAAB.Players"
+        ]
+      }
+    },
+    "/players/{id}/statistics": {
+      "get": {
+        "description": "> Refresh interval: Once a day\n\nRetrieve detailed player statistics for specified `playerId`.\n\nDetailed player statistics are aggregated on a `perSeason` level. Each season has the following available coverage:\n\n| Type               | Description                                                                 |\n|--------------------|-----------------------------------------------------------------------------|\n| Entire             | Combines both regular season and post-season statistics. Pre-season data is not included. |\n| Season             | Includes only regular season statistics.                               |\n\nThe following stats are available:\n\n| Type | Description |\n|------|--------------|\n| General | Overall player metrics including minutes, games, fouls, rebounds, ratios (assist-to-turnover, steal-to-foul, etc.), player rating, and per-game or per-48-minute averages.  |\n| Defense | Stats tracking defensive impact such as steals, blocks, defensive rebounds, and their per-game and per-48-minute rates. |\n| Offense | Metrics covering points, assists, field goals, 3-pointers, free throws, turnovers, efficiency ratings, and offensive rebound measures. |\n\n![NBA, NCAA Player stats example](https://highlightly.net/assets/img/documentation/nba/player-stats.png)",
+        "operationId": "NbaPlayersController_getPlayerStatisticsById",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "description": "nba-ncaab-api.p.rapidapi.com",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-rapidapi-key",
+            "in": "header",
+            "description": "Rapid API Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Requested player id.",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaNcaaDetailedPlayerStatisticsResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get player statistics by player id",
+        "tags": [
+          "NBA, NCAAB.Players"
+        ]
+      }
+    },
+    "/box-score/{matchId}": {
+      "get": {
+        "description": "> Refresh interval: Every minute\n\nRetrieve detailed per-player **NBA/NCAAB box score statistics** by specifying the `matchId` as the path parameter.\n\nThe response is an array with two elements:  \n`[homeTeam, awayTeam]`\n\nEach team object contains general team information and a list of player box scores.\n\n---\n\n## Team Structure\n\nEach team (home or away) has the following shape:\n\n| Field      | Description |\n|-----------|-------------|\n| id        | Unique identifier for the team. |\n| name      | Team name. |\n| logo      | URL to the team logo, if available. |\n| boxScores | List of per-player box score records for the team. |\n\n---\n\n## Player Box Score\n\nEach item in `boxScores` represents a single player’s performance in the match.\n\n### Player Metadata\n\n| Field | Description |\n|------|-------------|\n| id   | Unique identifier for the player. |\n| name | Player’s display name. |\n| jersey | Player’s jersey number, if available. |\n\n---\n\n## Player Statistics\n\nPlayer performance data is provided as a list of statistic records.  \nEach record contains a **name/value** pair.\n\n| Field | Description |\n|------|-------------|\n| name  | Name of the statistic (e.g. `Total Points Scored`, `Total Assists`). |\n| value | Value of the statistic. Can be a number, string, or null if not applicable. |\n\n---\n\n## Common Statistics\n\nThe following are example statistics you may encounter.  \n\n## NBA Statistics Explained\n\n- **Total Minutes Played**  \n  The total amount of time a player has been on the court, measured in minutes.\n\n- **Total Points Scored**  \n  The sum of all points a player has scored, including field goals and free throws.\n\n- **Successful Field Goals (FGM)**  \n  The number of shots successfully made from the field (2-point and 3-point shots combined).\n\n- **Total Field Goals (FGA)**  \n  The total number of shots attempted from the field, whether made or missed.\n\n- **Successful 3PT Field Goals (3PM)**  \n  The number of three-point shots successfully made.\n\n- **Total 3PT Field Goals (3PA)**  \n  The total number of three-point shots attempted.\n\n- **Successful Free Throws (FTM)**  \n  The number of free throws successfully made.\n\n- **Total Free Throws (FTA)**  \n  The total number of free throws attempted.\n\n- **Total Rebounds (REB)**  \n  The total number of rebounds collected, combining offensive and defensive rebounds.\n\n- **Total Assists (AST)**  \n  The number of passes that directly led to a teammate scoring a basket.\n\n- **Total Turnovers (TOV)**  \n  The number of times a player lost possession of the ball to the opposing team.\n\n- **Total Steals (STL)**  \n  The number of times a player legally took the ball away from an opponent.\n\n- **Total Blocks (BLK)**  \n  The number of times a player blocked an opponent’s shot attempt.\n\n- **Total Offensive Rebounds (OREB)**  \n  Rebounds collected by a player on their team’s offensive end after a missed shot.\n\n- **Total Defensive Rebounds (DREB)**  \n  Rebounds collected by a player on their team’s defensive end after an opponent’s missed shot.\n\n- **Total Fouls (PF)**  \n  The number of personal fouls committed by a player.\n\n- **Plus Minus (+/-)**  \n  The point differential (team points scored minus points allowed) while the player is on the court.\n\n",
+        "operationId": "NbaBoxScoreController_getBoxScore",
+        "parameters": [
+          {
+            "name": "matchId",
+            "required": true,
+            "in": "path",
+            "description": "Requested match id",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NbaPlayerBoxScoreResponseDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request descriptive error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InternalServerErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Retrieve box scores for specified match id",
+        "tags": [
+          "NBA, NCAAB.Match Box Score"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "NBA, NCAAB API | Highlightly",
+    "description": "Get ready for real time NBA and NCAAB match/player statistics, live scores, match predictions, live events, highlights, game recaps, fouls, and post-match interviews on a global scale. Integrate a wide spectrum of pre-match and live game odds into your projects for a complete sports data solution.\n\n## Contact\n\nFor feature requests, questions, private plans or business inquiries you can contact us at [support@highlightly.net](mailto:support@highlightly.net).\n\nYou can also contact us via [RapidAPI](https://rapidapi.com/highlightly-api-highlightly-api-default/api/nba-ncaab-api) by starting a discussion or by sending us a private message.\n\n# Integration\n\nTo start using our API services you will first need to create an account via [Highlightly](https://highlightly.net/login) or [RapidAPI](https://rapidapi.com/auth/sign-up?referral=/highlightly-api-highlightly-api-default/api/nba-ncaab-api/pricing). \nBoth platforms offer you the ability to view the API analytics, manage billing settings, control API keys and much more. However, there are a few differences. RapidAPI does not include custom plans nor does it provide long term plan discounts. \n\n> Accounts are **not** synced across platforms.\n\n> Please ensure that your API key is **not** made public to prevent potential abuse. Your API key can be managed either through Highlightly or RapidAPI.\n\n## API usage\n \n> Highlightly API base url: `https://nba.highlightly.net`\n\n> RapidAPI API base url: `https://nba-ncaab-api.p.rapidapi.com`\n\nEach API request will be considered valid only if the following headers are present:\n \n| Request Header | Value | \n| ----------- | ----------- |\n| `x-rapidapi-key` | *Your Highlightly or RapidAPI API Key*       |\n| `x-rapidapi-host` | `nba-ncaab-api.p.rapidapi.com` - only needed for usage through RapidAPI |\n\nThese headers are mandatory when requesting API data. They are not needed when requesting other resources such as logos or images.\n\nEach API response will contain additional headers. The following three are considered the most important for developers:\n\n| Response Header   | Value |\n| ----------------  | ----------- |\n| `x-ratelimit-requests-limit`  | This is a static value indicating the number of requests **the plan** you are currently subscribed to allows you to make.       |\n| `x-ratelimit-requests-remaining` | The number of requests remaining (from your plan) before you reach the limit of requests your application is allowed to make. When this reaches zero, you will not be able to make any requests until your daily quota is reset. You can view these limits and quotas on the pricing page of the API in the API Hub. |\n| `content-type` | Value will always be `application/json`. XML format is not supported. |\n\nIn the following sections we will guide you through all endpoints and functionalities the API has to offer.",
+    "version": "4.1.2",
+    "contact": {}
+  },
+  "tags": [
+    {
+      "name": "NBA, NCAAB API",
+      "description": ""
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://nba.highlightly.net"
+    },
+    {
+      "url": "https://nba-ncaab-api.p.rapidapi.com"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "NbaBookmakerResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 53
+          },
+          "name": {
+            "type": "string",
+            "example": "Megapari Sport"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "PaginationResponseDto": {
+        "type": "object",
+        "properties": {
+          "totalCount": {
+            "type": "number",
+            "description": "Available number of items, relevant to the provided query.",
+            "example": 490
+          },
+          "offset": {
+            "type": "number",
+            "example": 20
+          },
+          "limit": {
+            "type": "number",
+            "example": 100
+          }
+        },
+        "required": [
+          "totalCount",
+          "offset",
+          "limit"
+        ]
+      },
+      "PlanResponseDto": {
+        "type": "object",
+        "properties": {
+          "tier": {
+            "type": "string",
+            "description": "Your current API subscription tier.",
+            "example": "BASIC"
+          },
+          "message": {
+            "type": "string",
+            "description": "Explanation message regarding your current tier.",
+            "example": "Some results might be hidden with FREE tier. Check your API coverage for more information: https://rapidapi.com/highlightly-api-highlightly-api-default/api/sport-highlights-api/details"
+          }
+        },
+        "required": [
+          "tier",
+          "message"
+        ]
+      },
+      "NbaBookmakersPaginatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaBookmakerResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponseDto"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "plan"
+        ]
+      },
+      "BadRequestDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Descriptive bad request error message."
+          },
+          "statusCode": {
+            "type": "number",
+            "example": 400
+          }
+        },
+        "required": [
+          "message",
+          "statusCode"
+        ]
+      },
+      "InternalServerErrorDto": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Internal server error."
+          },
+          "statusCode": {
+            "type": "number",
+            "example": 500
+          }
+        },
+        "required": [
+          "message",
+          "statusCode"
+        ]
+      },
+      "NbaMatchScoreResponseDto": {
+        "type": "object",
+        "properties": {
+          "awayTeam": {
+            "description": "Current away team result for each inning.",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "homeTeam": {
+            "description": "Current home team result for each inning.",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "awayTeam",
+          "homeTeam"
+        ]
+      },
+      "NbaMatchStateResponseDto": {
+        "type": "object",
+        "properties": {
+          "clock": {
+            "type": "number",
+            "example": 0,
+            "description": "Time left for a game to finish."
+          },
+          "score": {
+            "$ref": "#/components/schemas/NbaMatchScoreResponseDto"
+          },
+          "period": {
+            "type": "number",
+            "example": 4,
+            "description": "Current period"
+          },
+          "description": {
+            "type": "string",
+            "enum": [
+              "Suspended",
+              "Postponed",
+              "Cancelled",
+              "Abandoned",
+              "Finished",
+              "Scheduled",
+              "In progress",
+              "End period",
+              "Half time",
+              "Unknown"
+            ],
+            "example": "Finished",
+            "description": "Current game state description"
+          }
+        },
+        "required": [
+          "clock",
+          "score",
+          "period",
+          "description"
+        ]
+      },
+      "NbaTeamInfoResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 3
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Denver Nuggets"
+          },
+          "name": {
+            "type": "string",
+            "example": "Nuggets"
+          },
+          "logo": {
+            "type": "string",
+            "example": "https://highlightly.net/nba/images/teams/3.png"
+          },
+          "abbreviation": {
+            "type": "string",
+            "example": "DEN"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "name",
+          "abbreviation"
+        ]
+      },
+      "NbaMatchResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 5294
+          },
+          "league": {
+            "type": "string",
+            "enum": [
+              "NBA",
+              "NCAA"
+            ],
+            "example": "NBA"
+          },
+          "season": {
+            "type": "number",
+            "example": 2024
+          },
+          "state": {
+            "$ref": "#/components/schemas/NbaMatchStateResponseDto"
+          },
+          "homeTeam": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "awayTeam": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "date": {
+            "type": "string",
+            "example": "2024-04-07T01:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "league",
+          "season",
+          "state",
+          "homeTeam",
+          "awayTeam",
+          "date"
+        ]
+      },
+      "NbaMatchBaseInfo": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 9853
+          },
+          "league": {
+            "type": "string",
+            "enum": [
+              "NBA",
+              "NCAA"
+            ],
+            "example": "NBA"
+          },
+          "homeTeam": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "awayTeam": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          }
+        },
+        "required": [
+          "id",
+          "league",
+          "homeTeam",
+          "awayTeam"
+        ]
+      },
+      "NbaHighlightResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 1361
+          },
+          "match": {
+            "$ref": "#/components/schemas/NbaMatchBaseInfo"
+          },
+          "type": {
+            "type": "string",
+            "example": "VERIFIED"
+          },
+          "imgUrl": {
+            "type": "string",
+            "description": "Preview picture of the highlight.",
+            "example": "https://example.com/images/preview/1.png"
+          },
+          "title": {
+            "type": "string",
+            "example": "NCAA: Huskies vs Crimson Tide"
+          },
+          "description": {
+            "type": "string",
+            "example": "Following an impressive postseason run that came to an end in a program-first Final Four appearance, Nate Oats expresses his pride in the Tide and says they'll be \"knocking on the door\" next season."
+          },
+          "url": {
+            "type": "string",
+            "description": "Url location of the video highlight.",
+            "example": "https://example.com/highlight/29g9urg92387"
+          },
+          "embedUrl": {
+            "type": "string",
+            "description": "Url of embeddable video highlight.",
+            "example": "https://example.com/embed/213123safas132e"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Channel title of a given highlight."
+          },
+          "source": {
+            "type": "string",
+            "example": "youtube",
+            "description": "Aggregation source from social media and other equivalent platforms."
+          }
+        },
+        "required": [
+          "id",
+          "match",
+          "type",
+          "url",
+          "embedUrl"
+        ]
+      },
+      "NbaHighlightPaginatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaHighlightResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponseDto"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "plan"
+        ]
+      },
+      "RestrictionResponseDto": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "No restricitons applied",
+              "Allowed countries restriction",
+              "Blocked countries restriction",
+              "Unknown restrictions"
+            ],
+            "example": "Allowed countries restriction",
+            "description": "Specifies which restriction rule is applied to the requested highlight. If allowed restriction is applied, read from allowedCountries field. When blocked restriction is applied, countries from blockedCountries field are applied."
+          },
+          "allowedCountries": {
+            "example": [
+              "IT"
+            ],
+            "description": "ISO 3166 two letter country list of allowed countries when restriction rules is in allowed state.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blockedCountries": {
+            "example": [],
+            "description": "ISO 3166 two letter country list of blocked countries. Rule list is valid when restriction rules is in blocked state.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "embeddable": {
+            "type": "boolean",
+            "example": true,
+            "description": "Boolean flag which indicates whether highlight provider allows embedding inside web applications."
+          }
+        },
+        "required": [
+          "state",
+          "allowedCountries",
+          "blockedCountries",
+          "embeddable"
+        ]
+      },
+      "NbaMatchPaginatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaMatchResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponseDto"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "plan"
+        ]
+      },
+      "VenueDetails": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string",
+            "example": "Denver"
+          },
+          "name": {
+            "type": "string",
+            "example": "Ball Arena"
+          },
+          "state": {
+            "type": "string",
+            "example": "CO"
+          }
+        }
+      },
+      "DetailedMatchForecastResponseDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "cloudy"
+          },
+          "temperature": {
+            "type": "string",
+            "example": "11.97°C"
+          }
+        }
+      },
+      "MatchStatisticsItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "3PT Accuracy",
+            "description": "Display name for each statistics info."
+          },
+          "value": {
+            "type": "number",
+            "example": "Numeric value representing statistics data."
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      },
+      "MatchTeamStatistics": {
+        "type": "object",
+        "properties": {
+          "statistics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MatchStatisticsItem"
+            }
+          }
+        },
+        "required": [
+          "statistics"
+        ]
+      },
+      "MatchStatistics": {
+        "type": "object",
+        "properties": {
+          "awayTeam": {
+            "$ref": "#/components/schemas/MatchTeamStatistics"
+          },
+          "homeTeam": {
+            "$ref": "#/components/schemas/MatchTeamStatistics"
+          }
+        },
+        "required": [
+          "awayTeam",
+          "homeTeam"
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "clock": {
+            "type": "string",
+            "example": "12:00"
+          },
+          "period": {
+            "type": "string",
+            "example": "1st Quarter"
+          },
+          "description": {
+            "type": "string",
+            "example": "Rudy Gobert vs. Nikola Jokic (Anthony Edwards gains possession)"
+          },
+          "isScoringPlay": {
+            "type": "boolean",
+            "description": "boolean describing whether specific event is scoring or not"
+          },
+          "isShootingPlay": {
+            "type": "boolean",
+            "description": "boolean describing whether specific play is shooting or not"
+          }
+        },
+        "required": [
+          "team"
+        ]
+      },
+      "PredictionDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "example": "prematch"
+          },
+          "modelType": {
+            "type": "string",
+            "example": "three-way"
+          },
+          "generatedAt": {
+            "type": "string",
+            "example": "2025-03-12T19:00:20.000Z"
+          },
+          "description": {
+            "type": "string",
+            "example": "Team A is most likely to win the game against Team B.`"
+          }
+        },
+        "required": [
+          "type",
+          "modelType",
+          "generatedAt",
+          "description"
+        ]
+      },
+      "PredictionResponseDto": {
+        "type": "object",
+        "properties": {
+          "home": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PredictionDto"
+            }
+          },
+          "away": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PredictionDto"
+            }
+          }
+        },
+        "required": [
+          "home",
+          "away"
+        ]
+      },
+      "NbaDetailedMatchResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 5294
+          },
+          "league": {
+            "type": "string",
+            "enum": [
+              "NBA",
+              "NCAA"
+            ],
+            "example": "NBA"
+          },
+          "season": {
+            "type": "number",
+            "example": 2024
+          },
+          "state": {
+            "$ref": "#/components/schemas/NbaMatchStateResponseDto"
+          },
+          "homeTeam": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "awayTeam": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "date": {
+            "type": "string",
+            "example": "2024-04-07T01:00:00.000Z"
+          },
+          "venue": {
+            "$ref": "#/components/schemas/VenueDetails"
+          },
+          "forecast": {
+            "$ref": "#/components/schemas/DetailedMatchForecastResponseDto"
+          },
+          "matchStatistics": {
+            "$ref": "#/components/schemas/MatchStatistics"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          },
+          "predictions": {
+            "$ref": "#/components/schemas/PredictionResponseDto"
+          }
+        },
+        "required": [
+          "id",
+          "league",
+          "season",
+          "state",
+          "homeTeam",
+          "awayTeam",
+          "date"
+        ]
+      },
+      "NbaMarketSelectionResponseDto": {
+        "type": "object",
+        "properties": {
+          "odd": {
+            "type": "number",
+            "example": 1.75
+          },
+          "value": {
+            "type": "string",
+            "example": "Over"
+          }
+        },
+        "required": [
+          "odd",
+          "value"
+        ]
+      },
+      "NbaMarketResponseDto": {
+        "type": "object",
+        "properties": {
+          "bookmakerId": {
+            "type": "number",
+            "example": 1
+          },
+          "bookmakerName": {
+            "type": "string",
+            "example": "Pinnacle"
+          },
+          "type": {
+            "type": "string",
+            "example": "prematch"
+          },
+          "market": {
+            "type": "string",
+            "example": "Total Points 161.5"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaMarketSelectionResponseDto"
+            }
+          }
+        },
+        "required": [
+          "bookmakerId",
+          "type",
+          "market",
+          "values"
+        ]
+      },
+      "NbaOddsResponseDto": {
+        "type": "object",
+        "properties": {
+          "matchId": {
+            "type": "number",
+            "example": 1
+          },
+          "odds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaMarketResponseDto"
+            }
+          }
+        },
+        "required": [
+          "matchId",
+          "odds"
+        ]
+      },
+      "NbaOddsPaginatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaOddsResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponseDto"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "plan"
+        ]
+      },
+      "StandingsStatistics": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "example": "75.0"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Opponent Points Per Game"
+          }
+        },
+        "required": [
+          "value",
+          "displayName"
+        ]
+      },
+      "StandingsData": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "$ref": "#/components/schemas/NbaTeamInfoResponseDto"
+          },
+          "statistics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandingsStatistics"
+            }
+          }
+        },
+        "required": [
+          "team"
+        ]
+      },
+      "NbaStandingsResponseDto": {
+        "type": "object",
+        "properties": {
+          "leagueName": {
+            "type": "string",
+            "example": "America East Conference"
+          },
+          "abbreviation": {
+            "type": "string",
+            "example": "AEAST"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandingsData"
+            }
+          },
+          "year": {
+            "type": "number",
+            "example": 2024
+          },
+          "seasonType": {
+            "type": "string",
+            "example": "Postseason"
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2024-03-19T07:00:00.000Z"
+          },
+          "endDate": {
+            "type": "string",
+            "example": "2024-03-19T07:00:00.000Z"
+          },
+          "leagueType": {
+            "type": "string",
+            "example": "NCAA",
+            "enum": [
+              "NBA",
+              "NCAA"
+            ]
+          }
+        },
+        "required": [
+          "leagueName",
+          "abbreviation",
+          "data"
+        ]
+      },
+      "NbaPaginatedStandingsResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaStandingsResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponseDto"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "plan"
+        ]
+      },
+      "NbaTeamResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 28
+          },
+          "logo": {
+            "type": "string",
+            "example": "https://highlightly.net/nba/images/teams/28.png"
+          },
+          "name": {
+            "type": "string",
+            "example": "Rockets"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Houston Rockets"
+          },
+          "abbreviation": {
+            "type": "string",
+            "example": "HOU"
+          },
+          "league": {
+            "type": "string",
+            "example": "NBA",
+            "enum": [
+              "NBA",
+              "NCAA"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "abbreviation",
+          "league"
+        ]
+      },
+      "NbaTeamTotalGameStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "played": {
+            "type": "number",
+            "description": "Number of games team has played during a specific league round.",
+            "example": 67
+          },
+          "wins": {
+            "type": "number",
+            "description": "Number of games team has won during a specific league round.",
+            "example": 24
+          },
+          "loses": {
+            "type": "number",
+            "description": "Number of games team has lost during a specific league round.",
+            "example": 43
+          }
+        },
+        "required": [
+          "played",
+          "wins",
+          "loses"
+        ]
+      },
+      "NbaTeamTotalPointsStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "scored": {
+            "type": "number",
+            "example": 1369,
+            "description": "Number of points team has scored during a specific league round."
+          },
+          "received": {
+            "type": "number",
+            "example": 1619,
+            "description": "Number of points team has received during a specific league round."
+          }
+        },
+        "required": [
+          "scored",
+          "received"
+        ]
+      },
+      "NbaTeamTotalStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "games": {
+            "description": "Number of games team has played, won, and lost during a specific league round.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamTotalGameStatsResponseDto"
+              }
+            ]
+          },
+          "points": {
+            "description": "Number of points team has scored, and received during a specific league round.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamTotalPointsStatsResponseDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "games",
+          "points"
+        ]
+      },
+      "NbaTeamHomeGameStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "played": {
+            "type": "number",
+            "description": "Number of games team has played as home team during a specific league round.",
+            "example": 33
+          },
+          "wins": {
+            "type": "number",
+            "description": "Number of games team has won as home team during a specific league round.",
+            "example": 13
+          },
+          "loses": {
+            "type": "number",
+            "description": "Number of games team has lost as home team during a specific league round.",
+            "example": 20
+          }
+        },
+        "required": [
+          "played",
+          "wins",
+          "loses"
+        ]
+      },
+      "NbaTeamHomePointsStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "scored": {
+            "type": "number",
+            "description": "Number of points team has scored whilst playing as home team during a specific league round.",
+            "example": 694
+          },
+          "received": {
+            "type": "number",
+            "description": "Number of points team has received whilst playing as home team during a specific league round.",
+            "example": 713
+          }
+        },
+        "required": [
+          "scored",
+          "received"
+        ]
+      },
+      "NbaTeamHomeStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "games": {
+            "description": "Number of games team has played, won, and lost during a specific league round, whilst playing as home team.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamHomeGameStatsResponseDto"
+              }
+            ]
+          },
+          "points": {
+            "description": "Number of points team has scored and received, during a specific league round, whilst playing as away team.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamHomePointsStatsResponseDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "games",
+          "points"
+        ]
+      },
+      "NbaTeamAwayGameStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "played": {
+            "type": "number",
+            "description": "Number of games team has played as home team during a specific league round.",
+            "example": 34
+          },
+          "wins": {
+            "type": "number",
+            "description": "Number of games team has won as home team during a specific league round.",
+            "example": 11
+          },
+          "loses": {
+            "type": "number",
+            "description": "Number of games team has lost as home team during a specific league round.",
+            "example": 23
+          }
+        },
+        "required": [
+          "played",
+          "wins",
+          "loses"
+        ]
+      },
+      "NbaTeamAwayPointsStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "scored": {
+            "type": "number",
+            "description": "Number of points team has scored as away team, during a specific league round.",
+            "example": 675
+          },
+          "received": {
+            "type": "number",
+            "description": "Number of points team has received as away team, during a specific league round.",
+            "example": 906
+          }
+        },
+        "required": [
+          "scored",
+          "received"
+        ]
+      },
+      "NbaTeamAwayStatsResponseDto": {
+        "type": "object",
+        "properties": {
+          "games": {
+            "description": "Game related statistics team has played as away team, during a specific league round.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamAwayGameStatsResponseDto"
+              }
+            ]
+          },
+          "points": {
+            "description": "Number of points team has scored and received as away team, during a specific league round.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamAwayPointsStatsResponseDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "games",
+          "points"
+        ]
+      },
+      "NbaTeamStatisticsResponseDto": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "description": "Total game and points statistics corresponding to specific league round.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamTotalStatsResponseDto"
+              }
+            ]
+          },
+          "home": {
+            "description": "Game and point statistics corresponding to specific league round, where the team has played as a home team.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamHomeStatsResponseDto"
+              }
+            ]
+          },
+          "away": {
+            "description": "Game and point statistics corresponding to specific league round, where the team has played as an away team.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NbaTeamAwayStatsResponseDto"
+              }
+            ]
+          },
+          "leagueName": {
+            "type": "string",
+            "example": "NBA",
+            "description": "League name to which team statistics are associated."
+          }
+        },
+        "required": [
+          "total",
+          "home",
+          "away",
+          "leagueName"
+        ]
+      },
+      "NbaLineupsPlayerDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 61000787
+          },
+          "jersey": {
+            "type": "number",
+            "example": 28
+          },
+          "player": {
+            "type": "string",
+            "example": "Hachimura"
+          },
+          "position": {
+            "type": "string",
+            "example": "Small forward"
+          },
+          "positionAbbreviation": {
+            "type": "string",
+            "example": "SF"
+          },
+          "isStarter": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "id",
+          "player",
+          "position",
+          "positionAbbreviation"
+        ]
+      },
+      "NbaLineupsDto": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "$ref": "#/components/schemas/NbaTeamResponseDto"
+          },
+          "lineup": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaLineupsPlayerDto"
+            }
+          }
+        },
+        "required": [
+          "team",
+          "lineup"
+        ]
+      },
+      "NbaLineupsResponseDto": {
+        "type": "object",
+        "properties": {
+          "home": {
+            "$ref": "#/components/schemas/NbaLineupsDto"
+          },
+          "away": {
+            "$ref": "#/components/schemas/NbaLineupsDto"
+          }
+        },
+        "required": [
+          "home",
+          "away"
+        ]
+      },
+      "NbaNcaaPlayerResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 36827
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Dwight Howard"
+          },
+          "logo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "NbaNcaaPlayerPaginatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaNcaaPlayerResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationResponseDto"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/PlanResponseDto"
+          }
+        },
+        "required": [
+          "data",
+          "pagination",
+          "plan"
+        ]
+      },
+      "NbaNcaaDetailedPlayerSummaryPositionDto": {
+        "type": "object",
+        "properties": {
+          "main": {
+            "type": "string",
+            "example": "Center"
+          },
+          "abbreviation": {
+            "type": "string",
+            "example": "C"
+          }
+        }
+      },
+      "NbaNcaaDetailedPlayerSummaryDraftDto": {
+        "type": "object",
+        "properties": {
+          "round": {
+            "type": "number",
+            "example": 1
+          },
+          "year": {
+            "type": "number",
+            "example": 2004
+          },
+          "pick": {
+            "type": "number",
+            "example": 1
+          }
+        }
+      },
+      "NbaNcaaDetailedPlayerSummaryTeamDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 4
+          },
+          "logo": {
+            "type": "string",
+            "example": "https://highlightly.net/nba/images/teams/4.png"
+          },
+          "name": {
+            "type": "string",
+            "example": "Lakers"
+          },
+          "league": {
+            "type": "string",
+            "example": "NBA"
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Los Angeles Lakers"
+          },
+          "abbreviation": {
+            "type": "string",
+            "example": "LAL"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "league",
+          "displayName",
+          "abbreviation"
+        ]
+      },
+      "NbaNcaaDetailedPlayerSummaryProfileDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "example": "Dwight Howard"
+          },
+          "birthPlace": {
+            "type": "string",
+            "example": "Atlanta, GA, USA"
+          },
+          "birthDate": {
+            "type": "string",
+            "description": "DD.MM.YYYY format",
+            "example": "08.12.1985"
+          },
+          "height": {
+            "type": "string",
+            "example": "6' 10\""
+          },
+          "jersey": {
+            "type": "string",
+            "example": "39"
+          },
+          "weight": {
+            "type": "string",
+            "example": "265 lbs"
+          },
+          "isActive": {
+            "type": "boolean",
+            "example": false
+          },
+          "position": {
+            "$ref": "#/components/schemas/NbaNcaaDetailedPlayerSummaryPositionDto"
+          },
+          "draft": {
+            "$ref": "#/components/schemas/NbaNcaaDetailedPlayerSummaryDraftDto"
+          },
+          "team": {
+            "$ref": "#/components/schemas/NbaNcaaDetailedPlayerSummaryTeamDto"
+          }
+        },
+        "required": [
+          "position",
+          "draft",
+          "team"
+        ]
+      },
+      "NbaNcaaDetailedPlayerSummaryResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 36827
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Dwight Howard"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "profile": {
+            "$ref": "#/components/schemas/NbaNcaaDetailedPlayerSummaryProfileDto"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "NbaNcaaStatEntry": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Total Fouls"
+          },
+          "value": {
+            "type": "number",
+            "example": 115
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "General",
+              "Defense",
+              "Offense"
+            ],
+            "example": "Offense"
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "category"
+        ]
+      },
+      "NbaNcaaDetailedPlayerStatisticsPerSeasonDto": {
+        "type": "object",
+        "properties": {
+          "stats": {
+            "description": "Relevant stats for player position.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaNcaaStatEntry"
+            }
+          },
+          "teams": {
+            "description": "Teams for which the player played in a given season.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaNcaaDetailedPlayerSummaryTeamDto"
+            }
+          },
+          "league": {
+            "type": "string",
+            "example": "NBA"
+          },
+          "season": {
+            "type": "number",
+            "example": 2022
+          },
+          "seasonBreakdown": {
+            "type": "string",
+            "enum": [
+              "Entire",
+              "Season"
+            ],
+            "example": "Entire",
+            "description": "Represents the coverage for the stored statistics. Pre-season is never included."
+          }
+        },
+        "required": [
+          "stats",
+          "teams",
+          "league",
+          "season",
+          "seasonBreakdown"
+        ]
+      },
+      "NbaNcaaDetailedPlayerStatisticsResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 36827
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Dwight Howard"
+          },
+          "logo": {
+            "type": "string"
+          },
+          "perSeason": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaNcaaDetailedPlayerStatisticsPerSeasonDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "perSeason"
+        ]
+      },
+      "NbaBoxScorePlayerResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 99737
+          },
+          "name": {
+            "type": "string",
+            "example": "Harrison Barnes"
+          },
+          "jersey": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "NbaBoxScoreStatItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Total Minutes Played"
+          },
+          "value": {
+            "type": "number",
+            "example": 29
+          }
+        },
+        "required": [
+          "name",
+          "value"
+        ]
+      },
+      "NbaBoxScoreItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/NbaBoxScorePlayerResponseDto"
+          },
+          "statistics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaBoxScoreStatItemResponseDto"
+            }
+          }
+        },
+        "required": [
+          "player",
+          "statistics"
+        ]
+      },
+      "NbaTeamPlayerBoxScoreResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 32
+          },
+          "name": {
+            "type": "string",
+            "example": "Sacramento Kings"
+          },
+          "logo": {
+            "type": "string",
+            "example": "https://highlightly.net/nba/images/teams/32.png"
+          },
+          "boxScores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NbaBoxScoreItemResponseDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "boxScores"
+        ]
+      },
+      "NbaPlayerBoxScoreResponseDto": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "$ref": "#/components/schemas/NbaTeamPlayerBoxScoreResponseDto"
+          }
+        },
+        "required": [
+          "team"
+        ]
+      }
+    }
+  }
+}
